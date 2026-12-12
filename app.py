@@ -369,7 +369,14 @@ else:
 
     if os.path.exists(folder):
 
-        for filename in sorted(os.listdir(folder),key=lambda x: int(re.search(r'\d+', x).group())):
+        txt_files = [
+            filename
+            for filename in os.listdir(folder)
+            if filename.lower().endswith(".txt")
+            and re.search(r"\d+", filename)
+         ]
+
+        for filename in sorted(txt_files,key=lambda x: int(re.search(r"\d+", x).group())):
 
             if filename.lower().endswith(".txt"):
 
