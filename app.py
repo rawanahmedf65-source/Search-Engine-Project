@@ -1253,42 +1253,42 @@ if model == "Index Construction":
 # 18. BOOLEAN RETRIEVAL INTERFACE
 # ==================================================
 
-elif model == "Boolean Retrieval":
+ elif model == "Boolean Retrieval":
 
     st.header("Boolean Retrieval Model")
 
     st.markdown(
-        "Enter a Boolean Query using AND, OR, NOT "
+       "Enter a Boolean Query using AND, OR, NOT "
         "and parentheses."
     )
 
-    st.info(
-        "Example: technology AND science\n\n"
-        "Example: technology OR computer\n\n"
-        "Example: technology AND NOT science\n\n"
-        "Example: technology AND (science OR computer)"
-    )
+#    st.info(
+#        "Example: technology AND science\n\n"
+#        "Example: technology OR computer\n\n"
+#        "Example: technology AND NOT science\n\n"
+#        "Example: technology AND (science OR computer)"
+#   )
 
     # ----------------------------------------------
     # Display Complete Boolean Matrix
     # ----------------------------------------------
 
-    st.subheader("1. Term-Document Boolean Matrix")
+ #   st.subheader("1. Term-Document Boolean Matrix")
 
-    st.caption(
-        "Rows represent Terms. "
-        "Columns represent Documents. "
-        "1 = Term exists in the document, 0 = Term does not exist."
-    )
+ #   st.caption(
+ #       "Rows represent Terms. "
+ #       "Columns represent Documents. "
+ #       "1 = Term exists in the document, 0 = Term does not exist."
+ #   )
 
-    full_matrix = build_boolean_matrix()
+ #   full_matrix = build_boolean_matrix()
 
-    st.dataframe(
-        full_matrix,
-        use_container_width=True
-    )
+ #   st.dataframe(
+ #       full_matrix,
+ #       use_container_width=True
+ #   )
 
-    st.divider()
+ #   st.divider()
 
     # ----------------------------------------------
     # User Query
