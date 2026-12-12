@@ -1,0 +1,21 @@
+Data Science, Statistics, and Reproducible Analysis
+
+Data science combines statistics, computing, and subject knowledge to turn raw observations into evidence. A typical research workflow begins with a clearly stated question. Researchers then identify the population, collect or obtain data, inspect its structure, clean errors, explore distributions, and select an analysis plan. The process should preserve a record of decisions so another analyst can understand how the result was produced.
+
+Statistical reasoning distinguishes descriptive analysis from inference. Descriptive statistics summarize the observed sample using measures such as the mean, median, spread, and frequency. Inferential methods use sample data to estimate population quantities or assess hypotheses under assumptions. A p-value is not the probability that a hypothesis is true, and statistical significance does not automatically imply practical importance.
+
+Experimental design matters because an observed association may be caused by confounding, selection effects, or chance. Random assignment can support causal conclusions in suitable experiments, while observational studies require careful assumptions and methods. Researchers should report uncertainty intervals, effect sizes, missing-data decisions, and limitations rather than presenting only a single headline number.
+
+Reproducible data science uses versioned code, documented data transformations, fixed random seeds when appropriate, and clear descriptions of software. Data privacy and responsible access must be considered before sharing records. Visualizations should label axes, units, and sample sizes and should not exaggerate differences. A useful analysis is not merely a chart or model; it is a transparent argument connecting the research question, data, method, evidence, and conclusion.
+
+Collection indexing terms: security.
+
+
+
+Additional collection terms for retrieval experiments: research system technology.
+
+Data quality work should be systematic rather than limited to deleting rows that look unusual. Analysts should inspect variable types, missingness patterns, duplicated observations, inconsistent units, invalid categories, and impossible values. Every cleaning decision should be documented because different decisions can change the final conclusions. Missing values may arise for different reasons: a question may not have been asked, a sensor may have failed, or a participant may have chosen not to respond. These cases should not automatically be treated as equivalent.
+
+Exploratory data analysis helps reveal distributions, relationships, and potential data problems before formal modeling. Summary statistics describe central tendency and variation, while visualizations can reveal skewness, clusters, trends, and outliers. Correlation can identify variables that move together, but it does not establish causation. A causal claim requires a design and assumptions that address alternative explanations, confounding, and selection effects.
+
+A reproducible analysis should preserve the original data, record transformations, and separate exploratory decisions from confirmatory tests where possible. Version control can track changes to code and documentation. A clear report describes the research question, data source, sample selection, variables, methods, assumptions, limitations, and results. When data are sensitive, access controls and data minimization are necessary. Sharing code does not always mean that raw data can be shared; researchers may need synthetic data, controlled access, or carefully designed aggregate results. Reproducibility is strengthened when another analyst can follow the documented workflow and obtain consistent outputs.

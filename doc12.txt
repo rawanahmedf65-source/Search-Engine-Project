@@ -1,0 +1,20 @@
+RSA Public-Key Cryptography
+
+Public-key cryptography uses a related pair of keys: a public key that can be shared and a private key that must remain secret. This approach supports encryption and digital signatures and helps solve the key distribution problem found in systems that rely only on shared secret keys. The security of a public-key scheme depends on mathematical assumptions and careful implementation.
+
+
+Practical RSA requires secure padding schemes. Textbook RSA is deterministic and does not provide secure encryption on its own. Modern protocols use standardized padding such as OAEP for encryption and PSS for signatures. Key sizes, random number generation, private-key storage, and certificate validation all affect real security. Reusing keys or exposing private operations can create serious vulnerabilities.
+
+Cryptographic research continually evaluates algorithms against new attacks and computing capabilities. Quantum algorithms create a long-term concern for widely used factoring-based public-key systems, motivating post-quantum cryptography. Organizations should follow current standards and migration guidance rather than assuming that an algorithm remains safe indefinitely.
+
+Collection indexing terms: research data model.
+
+
+
+Additional collection terms for retrieval experiments: research system technology.
+
+RSA uses a mathematical relationship between a public key and a private key. Key generation begins with two large prime numbers, which are combined to form a modulus. The public exponent is selected, and a corresponding private exponent is calculated using properties of modular arithmetic. The public key can be distributed, while the private key must be protected. The difficulty of factoring a sufficiently large modulus is the central mathematical assumption behind the traditional RSA construction.
+
+In practical systems, raw textbook RSA should not be used directly. Secure padding schemes add structure and randomness to prevent attacks that exploit predictable mathematical properties. RSA encryption and RSA signatures use different standardized encoding methods and serve different purposes. For encryption, a modern hybrid system usually encrypts a randomly generated symmetric key with RSA and uses the symmetric algorithm for the actual data. Digital signatures allow a recipient to verify that a message was signed by the holder of the private key and has not been altered.
+
+Key management is a major part of RSA security. Private keys should be generated with secure randomness, stored with appropriate protection, rotated when necessary, and revoked if compromised. Certificates can connect public keys to identities, but users and applications must validate certificate chains and names correctly. RSA also requires attention to key length, implementation quality, side-channel leakage, and future cryptographic developments. Organizations should follow current standards rather than choosing parameters based on outdated examples. Cryptography is only one part of system security; secure endpoints, access controls, backups, and operational procedures remain essential.
