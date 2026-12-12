@@ -1253,7 +1253,7 @@ if model == "Index Construction":
 # 18. BOOLEAN RETRIEVAL INTERFACE
 # ==================================================
 
- elif model == "Boolean Retrieval":
+  elif model == "Boolean Retrieval":
 
     st.header("Boolean Retrieval Model")
 
