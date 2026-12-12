@@ -1,0 +1,21 @@
+Evaluation, Benchmarking, and Scientific Reproducibility
+
+Scientific computing depends on evidence that can be checked and reproduced. A benchmark provides a shared dataset, task definition, and evaluation procedure so researchers can compare methods. Benchmarks are valuable because they reduce ambiguity, but they can also encourage overfitting to a public test set or narrow optimization for one metric.
+
+A reliable experiment begins with a research question and a pre-defined evaluation plan. Data should be separated into training, validation, and test partitions in a way that reflects the intended deployment setting. In time-dependent tasks, random splitting can leak future information into training, so chronological evaluation may be more appropriate. In grouped data, records from the same person or device may need to remain in one partition.
+
+Metrics should match the problem. Classification may require precision, recall, F1 score, calibration, or area under a curve. Retrieval research may use precision at a rank, recall, mean average precision, or normalized discounted cumulative gain. Regression may use mean absolute error or root mean squared error. Reporting uncertainty and multiple runs helps show whether an observed difference is stable.
+
+Reproducibility requires documenting data provenance, preprocessing, code versions, model settings, random seeds, hardware, and exclusions. Open code and data can improve verification when privacy and licensing permit. A result that cannot be reproduced may still be informative, but its evidence is harder to assess. Good scientific communication distinguishes measured findings from speculation and reports limitations honestly.
+
+Collection indexing terms: research data model.
+
+
+
+Additional collection terms for retrieval experiments: research algorithm technology security.
+
+A benchmark is useful only when its task and evaluation procedure are clearly defined. Researchers should describe how examples were collected, how labels were created, which data splits were used, and what preprocessing was applied. If examples from the same person, device, or source appear in both training and test sets, information may leak across the split and produce overly optimistic results. A benchmark should therefore match the intended deployment setting as closely as possible.
+
+Metric selection should reflect the problem. Accuracy may be suitable when classes are balanced and errors have similar costs, but it can hide poor performance on rare categories. Precision measures how many predicted positives are correct, while recall measures how many actual positives are found. F1 combines these measures, and ranking tasks may require metrics that account for the order of results. For regression, researchers may report mean absolute error or root mean squared error, while explaining what each metric emphasizes.
+
+Reproducibility requires more than publishing a final score. A complete record may include code, data versions, model settings, random seeds, hardware, software dependencies, and the procedure used to select hyperparameters. Independent replication can reveal whether a result depends on a particular implementation or dataset. Researchers should also report uncertainty, limitations, and negative findings rather than presenting only the strongest experiment. Benchmark performance is evidence about a defined test, not proof that a system will work equally well in every real-world environment. Ongoing evaluation is needed after deployment because users, data, and operating conditions can change.

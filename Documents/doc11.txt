@@ -1,0 +1,20 @@
+Cryptography and the Diffie-Hellman Key Exchange
+
+Cryptography protects information by transforming data so that only authorized parties can read or verify it. Encryption provides confidentiality, digital signatures support authenticity and integrity, and cryptographic hash functions create fixed-length digests used in verification and other protocols. Security depends on well-studied algorithms, correct implementation, sound key management, and appropriate operational procedures.
+
+
+The security of classical Diffie-Hellman relies on the difficulty of a mathematical problem in a suitable group. The exchange by itself does not authenticate the participants, so an attacker could perform a man-in-the-middle attack unless the protocol includes authentication. Real protocols combine key exchange with certificates, signatures, and carefully designed transcript validation.
+
+Modern cryptographic systems must also consider implementation flaws, weak random number generation, side-channel leakage, and future quantum computing capabilities. Researchers distinguish mathematical security proofs from the security of deployed systems. A secure design uses standardized protocols and well-reviewed libraries rather than inventing a new cryptographic algorithm for an application.
+
+Collection indexing terms: research data model.
+
+
+
+Additional collection terms for retrieval experiments: research algorithm system security.
+
+The Diffie-Hellman method allows two parties to establish a shared secret while communicating over a channel that an observer can monitor. Its security is based on the difficulty of a mathematical problem in a carefully selected group. Each party creates a private value, calculates a corresponding public value, and exchanges that public value. Both parties then combine the received value with their own private value to derive the same shared secret. The private values are not sent over the network.
+
+Basic Diffie-Hellman does not by itself prove who is participating. An attacker who can intercept and replace messages may conduct a man-in-the-middle attack unless the exchange is authenticated. Real protocols therefore combine key agreement with certificates, digital signatures, pre-shared keys, or other authentication mechanisms. Implementations must use appropriate groups, secure random number generation, and well-reviewed cryptographic libraries. Reusing weak parameters or exposing private values can undermine the protection.
+
+A shared secret is usually passed through a key derivation function to produce keys for encryption and message authentication. Protocols should also define how keys are rotated, how old keys are discarded, and how failures are handled. Cryptographic security depends on the complete protocol and its implementation, not only on the mathematical algorithm. Developers should avoid inventing custom cryptography and should follow current standards and expert-reviewed libraries. Security reviews should consider endpoint compromise, certificate validation, downgrade attacks, and the protection of long-term credentials.

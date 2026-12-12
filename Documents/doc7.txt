@@ -1,0 +1,21 @@
+Information Retrieval and the Vector Space Model
+
+Information retrieval studies how to find relevant information in a collection of documents in response to a user's query. A search engine must represent documents, process queries, identify candidate matches, and rank results. Unlike a database query that may require an exact structured value, information retrieval often deals with uncertainty: a document can be relevant even when it does not contain every query word.
+
+The vector space model represents documents and queries using weighted term vectors. TF-IDF combines term frequency with inverse document frequency. A term receives greater weight when it appears frequently in a document but occurs in relatively few documents across the collection. Cosine similarity compares the angle between query and document vectors, helping rank documents by their textual similarity.
+
+The Boolean retrieval model uses logical operators such as AND, OR, and NOT. An inverted index makes Boolean search efficient by mapping each term to a posting list of document identifiers. A positional index stores the positions of terms and supports phrase queries, where words must appear in the correct order and at consecutive positions. Skip pointers can accelerate intersections of long sorted posting lists by allowing the algorithm to jump over entries that cannot match.
+
+Search evaluation requires relevance judgments and metrics such as precision, recall, and mean average precision. A system with high precision returns few irrelevant results, while high recall finds a large proportion of relevant documents. Query expansion, spelling correction, and ranking models can improve retrieval, but evaluation must use representative queries and collections.
+
+Collection indexing terms: research data model.
+
+
+
+Additional collection terms for retrieval experiments: research algorithm technology security.
+
+An inverted index is a central structure in many search engines. Instead of scanning every document for every query, the system stores a dictionary of terms and the documents in which each term occurs. A posting list may also contain term frequency and positional information. Positional indexes support phrase queries because the system can check whether query terms occur in the required order and at adjacent positions. Boolean retrieval combines posting lists using operations such as intersection, union, and difference.
+
+The vector space model represents documents and queries as weighted term vectors. Term frequency reflects how often a term appears in a document, while inverse document frequency gives more weight to terms that are relatively rare across the collection. A common weighting approach is TF-IDF. Cosine similarity compares the direction of two vectors and is often used to rank candidate documents. Normalization helps prevent long documents from receiving an unfair advantage merely because they contain more words.
+
+Search quality depends on preprocessing and evaluation. Tokenization, case normalization, stop-word removal, stemming, and lemmatization can affect which terms match. Aggressive normalization may merge words that should remain distinct, while weak normalization may miss useful matches. Search systems are commonly evaluated with precision, recall, and ranking measures such as mean average precision or normalized discounted cumulative gain. A useful test collection needs queries, relevance judgments, and representative documents. In deployed systems, logs and user feedback can reveal failures, but privacy and responsible data retention must be considered.

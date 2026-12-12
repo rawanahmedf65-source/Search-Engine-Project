@@ -1,0 +1,21 @@
+Cloud Computing and Elastic Infrastructure
+
+Cloud computing provides on-demand access to computing resources such as virtual machines, storage, databases, and managed services. Instead of purchasing and maintaining every server, an organization can provision resources from a provider and scale capacity as demand changes. Common service models include infrastructure as a service, platform as a service, and software as a service.
+
+Cloud infrastructure supports elasticity, resource pooling, and measured usage. Elasticity allows an application to increase or decrease capacity according to workload. Virtualization and containers help isolate applications and improve resource utilization. Distributed monitoring and automated deployment make it possible to operate services across multiple regions and availability zones.
+
+Cloud adoption does not remove the need for architecture and security decisions. Organizations must define identity permissions, encrypt sensitive data, manage secrets, patch systems, monitor activity, and plan backups. Shared responsibility means the provider and customer have different security obligations depending on the service model. Misconfigured storage or overly broad permissions can expose information even when the underlying platform is reliable.
+
+Research and engineering teams evaluate cloud systems using availability, latency, throughput, recovery time, data transfer cost, and total cost of ownership. Vendor-specific services can create lock-in, while multi-region designs can increase resilience but add complexity. A suitable design begins with workload requirements, regulatory obligations, and risk analysis rather than simply selecting the largest available machine.
+
+Collection indexing terms: research data model.
+
+
+
+Additional collection terms for retrieval experiments: research algorithm technology security.
+
+Cloud infrastructure is commonly organized around resource pooling, measured service, broad network access, and rapid provisioning. Virtual machines provide isolated computing environments, while containers package applications and their dependencies in a more lightweight form. Managed databases, object storage, message queues, and serverless functions allow teams to use services without operating every underlying component. These options can reduce the time needed to deploy an application, but they do not remove the need for architecture and operational planning.
+
+Elasticity means that capacity can increase or decrease as demand changes. Automatic scaling policies may use measures such as CPU utilization, request rate, queue length, or scheduled demand. Poorly configured scaling can cause unnecessary cost or fail to respond quickly enough to traffic spikes. Organizations should monitor resource usage and set budgets, alerts, and access policies. Cost optimization includes selecting suitable instance sizes, removing unused resources, and understanding charges for storage, data transfer, and managed services.
+
+Cloud adoption also introduces shared-responsibility questions. Providers secure parts of the underlying infrastructure, while customers remain responsible for many aspects of identity management, data classification, application configuration, and access control. A deployment should include backups, recovery testing, logging, encryption, and a plan for service outages. Teams may also consider vendor dependence, data residency, compliance requirements, and portability. A well-designed cloud system is not simply a collection of online servers; it is an operational environment that must balance reliability, security, performance, and cost.

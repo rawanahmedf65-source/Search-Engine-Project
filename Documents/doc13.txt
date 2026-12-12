@@ -1,0 +1,21 @@
+Cybersecurity, Threat Modeling, and Risk
+
+Cybersecurity protects systems, networks, and information against unauthorized access, disruption, alteration, and destruction. A useful security program considers confidentiality, integrity, and availability. Confidentiality limits information access to authorized users. Integrity protects information from unauthorized modification. Availability ensures that services and data remain accessible when needed.
+
+Threat modeling is a structured way to identify what an attacker might target, how an attack could occur, and which controls can reduce risk. A team first identifies assets, trust boundaries, entry points, and important data flows. It then considers threats such as credential theft, injection, malware, insider misuse, denial of service, and supply-chain compromise. The output is a prioritized set of mitigations and assumptions.
+
+Security controls include strong authentication, least-privilege authorization, secure configuration, encryption, logging, backups, patch management, and incident response. No single control is sufficient. Multi-factor authentication can reduce account takeover risk, but it does not prevent every attack. Encryption protects data in transit or at rest, but compromised endpoints may still expose information after decryption.
+
+Research and practice both emphasize defense in depth. Organizations should test controls, monitor unusual activity, rehearse recovery, and learn from incidents. Risk assessment considers likelihood, impact, exposure, and the value of the asset. Security is an ongoing process because software, users, adversaries, and business requirements change over time.
+
+Collection indexing terms: research data model.
+
+
+
+Additional collection terms for retrieval experiments: research algorithm technology security.
+
+Threat modeling provides a structured way to identify what can go wrong before or during system development. A team begins by defining the system, its valuable assets, trust boundaries, users, and external dependencies. It then identifies possible threat actors and the actions they may attempt. A threat can exploit a weakness in software, configuration, process, or human behavior. The goal is not to predict every possible attack, but to prioritize realistic risks and choose controls that reduce them.
+
+Risk is often considered through the likelihood of an event and the impact if it occurs. These estimates are uncertain, so assumptions should be documented and revisited as the system changes. Common controls include strong authentication, least-privilege authorization, secure software updates, input validation, network segmentation, encryption, monitoring, and tested backups. No single control is sufficient for every threat. Defense in depth uses multiple layers so that one failure does not automatically expose the entire system.
+
+Incident response planning prepares an organization to detect, contain, investigate, recover from, and learn from security events. Teams should define responsibilities, escalation paths, communication procedures, and evidence-handling practices. Exercises can reveal gaps before a real incident occurs. Security awareness training is useful when it is practical and supported by clear reporting channels. A mature security program measures whether controls work, tracks unresolved weaknesses, and updates priorities as technology and threats evolve. The purpose is to reduce harm and improve resilience, not to claim that a system can be made perfectly secure.

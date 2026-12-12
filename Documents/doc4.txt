@@ -1,0 +1,21 @@
+Random Forests and Ensemble Learning
+
+Machine learning research often improves prediction by combining several models. Ensemble learning is based on the idea that a collection of diverse predictors can be more reliable than a single predictor, especially when their errors are not identical. Random forests are an ensemble method that combines many decision trees and aggregates their predictions.
+
+Leo Breiman introduced random forests in a widely cited 2001 paper. The method builds trees using bootstrap samples of the training data and considers a random subset of features when splitting nodes. For classification, the forest can use majority voting; for regression, it can average tree predictions. Random feature selection reduces correlation between trees, while aggregation can reduce variance compared with an individual tree.
+
+Random forests are useful for structured data because they can model nonlinear relationships and interactions without requiring extensive feature scaling. They can also provide estimates of feature importance, although importance measures must be interpreted carefully. A feature may appear important because it is correlated with another feature or because it has many possible split points.
+
+A sound evaluation separates training, validation, and test data. Cross-validation can estimate performance when the dataset is limited. Researchers should check class imbalance, leakage, missing values, and changes in the data distribution. Accuracy alone can be misleading when one class is rare, so precision, recall, F1 score, and area under a suitable curve may be more informative. Ensemble models are not automatically fair or causal; they learn associations from observed examples.
+
+Collection indexing terms: security.
+
+
+
+Additional collection terms for retrieval experiments: research algorithm technology security.
+
+Random forests introduce randomness in two important places. Each tree is trained using a bootstrap sample, which is created by sampling training examples with replacement. At each split, the tree considers only a randomly selected subset of input features. These choices encourage trees to differ from one another. For classification, the forest commonly predicts the class receiving the most votes. For regression, it commonly averages the predictions from its trees. Aggregation can reduce the instability of an individual decision tree.
+
+The number of trees, the maximum tree depth, the minimum number of samples required for a split, and the number of candidate features are common hyperparameters. Increasing the number of trees often makes predictions more stable, but it also increases training time and model size. Very deep trees may fit complex patterns but can be less efficient. Feature importance measures can help analysts understand which variables contribute to predictions, although importance scores should not automatically be interpreted as causal effects.
+
+A practical workflow begins by checking missing values, duplicated records, data leakage, and class imbalance. The data should be divided into training and test sets before model selection. Cross-validation can provide a more stable estimate of performance during tuning. For imbalanced classification, precision, recall, F1 score, and the area under a suitable curve may be more informative than accuracy. Analysts should compare the forest with simpler baselines and explain the limits of feature importance. A model can identify associations in the available data without proving why an outcome occurred.

@@ -1,0 +1,21 @@
+Privacy, Anonymization, and Responsible Data Use
+
+Data-driven research can create public value, but it can also expose people to harm if personal information is collected or used carelessly. Privacy engineering considers what data is necessary, why it is collected, who can access it, how long it is retained, and how people can exercise their rights. Data minimization reduces the amount of sensitive information in a system.
+
+Removing names does not always make a dataset anonymous. Combinations of attributes such as location, age, and dates can sometimes identify individuals when linked with other sources. Pseudonymization replaces direct identifiers with codes but still requires protection because a separate key or auxiliary data may allow re-identification. Researchers should evaluate realistic linkage risks before publishing data.
+
+Differential privacy provides a mathematical framework for limiting how much the output of an analysis can reveal about an individual record. It introduces calibrated randomness and defines a privacy parameter that controls the privacy-utility trade-off. Repeated queries must be considered because privacy loss can accumulate across a sequence of analyses. Differential privacy is not a simple switch; its guarantees depend on the mechanism, parameters, and threat model.
+
+Responsible data use includes informed consent where required, lawful processing, access controls, secure storage, retention limits, and transparent communication. Researchers should consider whether the benefits justify the risks and whether groups could be unfairly affected. Privacy protection should be designed into the data lifecycle rather than added only before publication.
+
+Collection indexing terms: research data model.
+
+
+
+Additional collection terms for retrieval experiments: research algorithm system security.
+
+Anonymization attempts to reduce the ability to connect released data to a specific person, but removing direct identifiers is not always sufficient. Combinations of attributes such as age range, location, occupation, and event dates may identify someone when linked with other datasets. Pseudonymization replaces direct identifiers with codes, but a separate key or additional information may still allow re-identification. Therefore, privacy risk depends on the context, the data fields, the likely recipients, and the availability of external information.
+
+Privacy-preserving data practice begins before collection. Organizations should identify a clear purpose, collect only the information needed, define retention periods, restrict access, and explain how data will be used. Aggregation can reduce exposure, but small groups may still reveal sensitive facts. Statistical disclosure controls, access restrictions, and privacy impact assessments can help manage risk. Differential privacy is one formal approach that adds carefully calibrated noise to query results so that the presence or absence of an individual's data has a limited effect on the output.
+
+Responsible data use also requires governance. People should know who controls their information and what choices are available to them. Teams should document lawful purposes, consent where applicable, sharing arrangements, and procedures for responding to incidents or deletion requests. Researchers should avoid claiming that a dataset is completely anonymous unless that conclusion is supported by a realistic risk assessment. Privacy protection is an ongoing process because new data sources, analytical methods, and technologies can change what is possible to infer.
