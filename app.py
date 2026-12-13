@@ -913,23 +913,45 @@ def boolean_retrieval(query):
 # 13. PHRASE QUERY
 # ==================================================
 
+
 def phrase_query(query):
 
-    terms = process_query(
-        query,
-        remove_stopwords=False
-    )
+    original_tokens = tokenize(query)
 
-    if not terms:
+    # Keep the original positions before removing stop words.
+    terms_with_positions = []
 
-        return [], terms, {}
+    for position, token in enumerate(original_tokens):
 
+        normalized = normalize_word(token)
+
+        if not normalized:
+            continue
+
+        # Remove stop words but preserve original positions.
+        if normalized in STOP_WORDS:
+            continue
+
+        stemmed = stemmer.stem(normalized)
+
+        terms_with_positions.append(
+            (stemmed, position)
+        )
+
+    if not terms_with_positions:
+        return [], [], {}
+
+    terms = [
+        term for term, position in terms_with_positions
+    ]
+
+    # Check that all remaining terms exist in the positional index.
     for term in terms:
 
         if term not in positional_index:
-
             return [], terms, {}
 
+    # Find documents containing all query terms.
     common_docs = set(
         positional_index[terms[0]].keys()
     )
@@ -941,46 +963,51 @@ def phrase_query(query):
         )
 
     results = []
-
     matched_positions = {}
+
+    # Use the first retained term as the anchor.
+    first_term, first_offset = terms_with_positions[0]
 
     for doc_id in sorted(common_docs):
 
         first_positions = positional_index[
-            terms[0]
+            first_term
         ][doc_id]
 
-        for start in first_positions:
+        for position in first_positions:
+
+            # Recover the original starting position of the query.
+            start = position - first_offset
+
+            if start < 0:
+                continue
 
             matched = True
 
-            for offset, term in enumerate(
-                terms[1:],
-                start=1
-            ):
+            # Check each remaining term at its original query offset.
+            for term, original_offset in terms_with_positions[1:]:
 
-                positions = positional_index[
+                expected_position = start + original_offset
+
+                term_positions = positional_index[
                     term
                 ][doc_id]
 
-                if start + offset not in positions:
+                if expected_position not in term_positions:
 
                     matched = False
-
                     break
 
             if matched:
+
                 matched_positions.setdefault(
                     doc_id, []
                 ).append(start)
 
-        # A document is returned once, even if the phrase
-        # occurs several times in that document.
         if doc_id in matched_positions:
             results.append(doc_id)
 
     return results, terms, matched_positions
-
 
 # ==================================================
 # 14. SOUNDEX ALGORITHM
