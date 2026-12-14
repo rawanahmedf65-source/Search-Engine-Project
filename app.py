@@ -583,6 +583,29 @@ def process_query(query, remove_stopwords=True):
     return processed
 
 
+def expand_wildcard(term):
+
+    """Expand a trailing-prefix wildcard using indexed vocabulary."""
+
+    if not term.endswith("*"):
+        normalized = normalize_word(term)
+        return [stemmer.stem(normalized)] if normalized else []
+
+    prefix = normalize_word(term[:-1])
+
+    # Require at least three characters before the wildcard.
+    if len(prefix) < 3:
+        raise ValueError("Wildcard search requires at least 3 characters before *. ")
+
+    # Match against the stemmed terms stored in the inverted index.
+    stemmed_prefix = stemmer.stem(prefix)
+
+    return sorted(
+        word for word in inverted_index
+        if word.startswith(stemmed_prefix)
+    )
+
+
 # ==================================================
 # 10. SKIP POINTERS
 # ==================================================
@@ -728,7 +751,7 @@ def intersection(a, b, use_skips):
 def boolean_retrieval(query):
 
     tokens = re.findall(
-        r"\(|\)|AND\b|OR\b|NOT\b|[^\W_]+(?:[-‐‑‒–—][^\W_]+)*",
+        r"\(|\)|AND\b|OR\b|NOT\b|[^\W_]+(?:[-‐‑‒–—][^\W_]+)*\*?",
         query,
         flags=re.IGNORECASE | re.UNICODE
     )
@@ -750,13 +773,22 @@ def boolean_retrieval(query):
 
         else:
 
-            normalized = normalize_word(token)
+            if token.endswith("*"):
 
-            if normalized:
+                prefix = normalize_word(token[:-1])
 
-                parsed_tokens.append(
-                    stemmer.stem(normalized)
-                )
+                if prefix:
+                    parsed_tokens.append(("WILDCARD", prefix))
+
+            else:
+
+                normalized = normalize_word(token)
+
+                if normalized:
+
+                    parsed_tokens.append(
+                        stemmer.stem(normalized)
+                    )
 
     position = 0
 
@@ -799,13 +831,30 @@ def boolean_retrieval(query):
 
             return result
 
-        if token in ("AND", "OR", "NOT", ")"):
+        if isinstance(token, str) and token in ("AND", "OR", "NOT", ")"):
 
             raise ValueError(
                 f"Unexpected operator: {token}"
             )
 
         position += 1
+
+        if isinstance(token, tuple) and token[0] == "WILDCARD":
+
+            prefix = token[1]
+            matching_terms = expand_wildcard(prefix + "*")
+            result = set()
+
+            for matched_term in matching_terms:
+                result.update(inverted_index.get(matched_term, []))
+
+            steps.append(
+                f"Wildcard '{prefix}*' expanded to: {matching_terms}"
+            )
+            steps.append(
+                f"Wildcard result -> {sorted(result)}"
+            )
+            return result
 
         result = set(
             inverted_index.get(token, [])
@@ -1285,8 +1334,8 @@ elif model == "Boolean Retrieval":
     st.header("Boolean Retrieval Model")
 
     st.markdown(
-        "Enter a Boolean Query using AND, OR, NOT "
-        "and parentheses."
+        "Enter a Boolean Query using AND, OR, NOT, parentheses, "
+        "and prefix wildcards (e.g. comp*). Use at least 3 letters before *."
     )
 
    # st.info(
@@ -1325,7 +1374,7 @@ elif model == "Boolean Retrieval":
 
     query = st.text_input(
         "Boolean Search Query",
-        placeholder="technology AND science"
+        placeholder="comp* AND alg*"
     )
 
     if st.button("Search", type="primary"):
@@ -1342,13 +1391,19 @@ elif model == "Boolean Retrieval":
                 # Query Terms
                 # ----------------------------------
 
-                query_terms = sorted(set(
-                    token
-                    for token in query_tokens
-                    if token not in (
+                query_terms = set()
+
+                for token in query_tokens:
+                    if isinstance(token, tuple) and token[0] == "WILDCARD":
+                        query_terms.update(
+                            expand_wildcard(token[1] + "*")
+                        )
+                    elif isinstance(token, str) and token not in (
                         "AND", "OR", "NOT", "(", ")"
-                    )
-                ))
+                    ):
+                        query_terms.add(token)
+
+                query_terms = sorted(query_terms)
 
                 st.divider()
 
