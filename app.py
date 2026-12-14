@@ -1374,7 +1374,7 @@ elif model == "Boolean Retrieval":
 
     query = st.text_input(
         "Boolean Search Query",
-        placeholder="comp* AND alg*"
+       # placeholder="comp* AND alg*"
     )
 
     if st.button("Search", type="primary"):
@@ -1477,7 +1477,7 @@ elif model == "Phrase Query":
 
     query = st.text_input(
         "Enter a Phrase",
-        placeholder="information retrieval"
+       # placeholder="information retrieval"
     )
 
     if st.button("Search Phrase", type="primary"):
@@ -1551,7 +1551,7 @@ elif model == "Soundex Search":
 
     query = st.text_input(
         "Enter a Word",
-        placeholder="Robert"
+       # placeholder="Robert"
     )
 
     if st.button("Search Soundex", type="primary"):
